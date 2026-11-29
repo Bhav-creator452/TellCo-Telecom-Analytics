@@ -34,3 +34,11 @@ reports/
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Testing and coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Python package build metadata
+*.egg-info/
