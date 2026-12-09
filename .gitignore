@@ -42,3 +42,9 @@ htmlcov/
 
 # Python package build metadata
 *.egg-info/
+
+# MLflow tracking database and artifacts
+/mlflow.db
+/mlruns/
+/notebooks/mlflow.db
+/notebooks/mlruns/
