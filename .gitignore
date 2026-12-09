@@ -20,7 +20,7 @@ data/
 *.parquet
 
 # Model artifacts
-models/
+/models/
 
 # MLflow
 mlruns/
