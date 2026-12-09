@@ -35,6 +35,60 @@ The project follows a modular Python package architecture with separate componen
 
 Currently in development.
 
+
+## Reusable Feature Store
+
+The project includes a reusable feature store module for loading
+pre-engineered customer-level datasets.
+
+### Available datasets
+
+| Dataset | Customers | Features |
+|---|---:|---:|
+| Customer Engagement | 106,856 | 33 |
+| Customer Experience | 106,856 | 12 |
+| Experience Segments | 88,312 | 2 |
+| Satisfaction Proxy | 88,312 | 10 |
+
+### Usage
+
+```python
+from tellco_analytics.features import (
+    load_customer_features,
+    load_experience_features,
+    load_experience_segments,
+    load_satisfaction_proxy,
+    validate_feature_data,
+)
+
+engagement = load_customer_features()
+experience = load_experience_features()
+segments = load_experience_segments()
+satisfaction = load_satisfaction_proxy()
+
+validate_feature_data(engagement)
+```
+
+### Data integrity checks
+
+The feature store validates:
+
+- Customer ID column existence.
+- Missing customer identifiers.
+- Duplicate customer identifiers.
+- Missing feature files.
+
+### Testing
+
+Run the complete test suite:
+
+```bash
+python -m pytest tests/ --cov=tellco_analytics --cov-report=term-missing
+```
+
+Latest result: **47 tests passed, 100% code coverage.**
+
+
 ## Author
 
 Bhavdeep Kaur
