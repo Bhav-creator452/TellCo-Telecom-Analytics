@@ -1,0 +1,4 @@
+experience_cluster,experience_category,customer_count,customer_percentage,median_dl_throughput,median_ul_throughput,median_dl_rtt,median_ul_rtt
+0,Low Throughput - Low Latency,41949,47.50090587915572,47.0,50.0,35.0,3.0
+1,High Throughput - Moderate Latency,38197,43.25233263882598,24327.0,1481.0,51.0,10.0
+2,Elevated Download Latency,8166,9.2467614820183,3962.5,341.0,324.0,7.25
