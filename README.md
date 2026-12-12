@@ -89,6 +89,53 @@ python -m pytest tests/ --cov=tellco_analytics --cov-report=term-missing
 Latest result: **47 tests passed, 100% code coverage.**
 
 
+## Docker Deployment
+
+The TellCo Telecom Analytics API can be containerized using Docker. This allows the application and its dependencies to run in an isolated, reproducible environment.
+
+### Prerequisites
+- Docker Desktop installed and running.
+- The trained model file available at `models/random_forest_satisfaction_proxy.pkl`.
+
+### Build the Docker Image
+
+From the project root directory, run:
+
+```bash
+docker build -t tellco-analytics:day16 .
+```
+
+### Run the Container
+
+```bash
+docker run -d --name tellco-api -p 8000:8000 tellco-analytics:day16
+```
+
+### Access the API
+
+- API health check: http://localhost:8000/
+- Interactive API documentation: http://localhost:8000/docs
+
+### Test the Deployment
+
+The API supports:
+- `GET /` — Health check
+- `POST /predict` — Single customer proxy-score prediction
+- `POST /predict/batch` — Batch proxy-score prediction
+
+Input validation checks that application percentages are numeric, within the 0–100 range, and sum to approximately 100%.
+
+### Stop and Remove the Container
+
+```bash
+docker stop tellco-api
+docker rm tellco-api
+```
+
+### Dependency Compatibility
+
+The Docker environment pins scikit-learn to version `1.9.1`, matching the version used to train and serialize the model. This avoids model-loading compatibility errors during deployment.
+
 ## Author
 
 Bhavdeep Kaur
