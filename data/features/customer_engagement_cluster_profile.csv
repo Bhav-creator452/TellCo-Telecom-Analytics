@@ -1,0 +1,4 @@
+engagement_segment,customer_count,avg_session_frequency,median_session_frequency,avg_data_volume_gb,median_data_volume_gb,customer_percentage
+Low,78120,1.005,1.0,0.462,0.462,73.108
+Medium,22546,2.066,2.0,0.934,0.935,21.099
+High,6190,3.852,4.0,1.878,1.746,5.793
