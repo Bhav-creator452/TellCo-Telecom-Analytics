@@ -1,0 +1,46 @@
+{
+    "model_name": "Random Forest Regressor",
+    "model_file": "random_forest_day22_composite_satisfaction.pkl",
+    "target": "satisfaction_score",
+    "target_definition": "Composite score calculated as the arithmetic mean of engagement_score and experience_score.",
+    "features": [
+        "Social Media_application_mix_percentage",
+        "Google_application_mix_percentage",
+        "Email_application_mix_percentage",
+        "Youtube_application_mix_percentage",
+        "Netflix_application_mix_percentage",
+        "Gaming_application_mix_percentage",
+        "Other_application_mix_percentage"
+    ],
+    "number_of_features": 7,
+    "training_samples": 70649,
+    "testing_samples": 17663,
+    "test_size": 0.2,
+    "random_state": 42,
+    "hyperparameters": {
+        "n_estimators": 100,
+        "max_depth": 12,
+        "min_samples_split": 10,
+        "min_samples_leaf": 5
+    },
+    "training_metrics": {
+        "MAE": 13.8598,
+        "RMSE": 17.0608,
+        "R2": 0.2743
+    },
+    "testing_metrics": {
+        "MAE": 15.074,
+        "RMSE": 18.3609,
+        "R2": 0.1595
+    },
+    "cross_validation": {
+        "folds": 5,
+        "mean_MAE": 15.0195,
+        "std_MAE": 0.0392
+    },
+    "limitations": [
+        "The target is an engineered composite score, not independently collected survey satisfaction.",
+        "Application mix features are compositional and sum to approximately 100%.",
+        "Predictive performance is modest."
+    ]
+}
