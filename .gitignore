@@ -20,7 +20,8 @@ data/
 *.parquet
 
 # Model artifacts
-/models/
+/models/*
+!/models/random_forest_satisfaction_proxy.pkl
 
 # MLflow
 mlruns/
