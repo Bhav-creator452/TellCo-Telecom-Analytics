@@ -15,7 +15,8 @@ dependencies = [
     "joblib",
     "pyarrow",
     "fastapi",
-    "uvicorn"
+    "uvicorn",
+    "streamlit==1.67.0",
 ]
 
 [tool.setuptools.packages.find]
